@@ -16,7 +16,7 @@ kbd{background:var(--forest);color:var(--cream);padding:2px 8px;border-radius:6p
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;transition:background .3s,box-shadow .3s}
-.nav.solid{background:rgba(0,14,148,.94);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav.solid{background:none;box-shadow:none;backdrop-filter:none}
 .brand{display:flex;gap:10px;align-items:center;color:var(--cream);text-decoration:none;font-size:1.3rem}
 .brand-emoji{font-size:1.2rem;text-transform:uppercase;display:inline-block;cursor:pointer;transition:transform .3s}
 .brand-emoji:active{transform:scale(1.4) rotate(-15deg)}
