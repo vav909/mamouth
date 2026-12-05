@@ -122,53 +122,47 @@ const addShapes=(shapes,parent,cls)=>shapes.forEach(sh=>{
 })();
 
 const stage=$('#stage');
-const SC=0.8;                                   // échelle des musiciens
-const SPREAD=[ // rythme propre à chaque musicien : départ, durée, style de mouvement, écart de départ
-  {delay:.04,dur:.70,ease:'out',  dy:-50,rot:-9},
-  {delay:.18,dur:.55,ease:'back', dy: 38,rot: 7},
-  {delay:.00,dur:.80,ease:'inout',dy:-30,rot:-5},
-  {delay:.22,dur:.50,ease:'expo', dy: 55,rot: 0},
-  {delay:.10,dur:.65,ease:'out',  dy:-44,rot: 6},
-  {delay:.28,dur:.50,ease:'back', dy: 30,rot:-8},
-  {delay:.04,dur:.75,ease:'inout',dy:-56,rot:10},
-  {delay:.20,dur:.60,ease:'expo', dy: 42,rot:-6},
-  {delay:.12,dur:.55,ease:'back', dy:-34,rot: 8},
-  {delay:.26,dur:.45,ease:'out',  dy: 50,rot:-10},
-  {delay:.08,dur:.70,ease:'inout',dy:-40,rot: 5},
+const ST=LOGO.stage, SC=ST.S;                   // échelle des musiciens
+const RHYTHM=[ // un tempo propre à chaque musicien : départ, durée, style de mouvement
+  {delay:.04,dur:.85,ease:'out'},  {delay:.16,dur:.60,ease:'back'}, {delay:.00,dur:.90,ease:'inout'},
+  {delay:.20,dur:.55,ease:'expo'}, {delay:.08,dur:.75,ease:'out'},  {delay:.24,dur:.60,ease:'back'},
+  {delay:.02,dur:.80,ease:'inout'},{delay:.18,dur:.65,ease:'expo'}, {delay:.10,dur:.60,ease:'back'},
+  {delay:.22,dur:.55,ease:'out'},  {delay:.06,dur:.80,ease:'inout'}
 ];
 const EASE={
   out:t=>1-Math.pow(1-t,3),
   inout:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,
   expo:t=>t>=1?1:1-Math.pow(2,-10*t),
-  back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);}
+  back:t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);}
 };
 const crew=[];
 (function buildStage(){
   const root=el('g',{},stage);
-  // musiciens : rang du fond (pairs) puis rang de devant (impairs)
-  const order=LOGO.persos.map((p,i)=>i).sort((a,b)=>(a%2)-(b%2)||a-b);
-  order.forEach(i=>{
-    const P=LOGO.persos[i], cfg=SPREAD[i%SPREAD.length];
-    const cx=70+i*86, base=(i%2)?262:178;
-    const fx=cx-P.w*SC/2, fy=base-P.h*SC;
+  // du fond vers l'avant : les musiciens de devant recouvrent ceux de derrière
+  const order=LOGO.persos.map((p,i)=>i).sort((a,b)=>LOGO.persos[a].z-LOGO.persos[b].z);
+  order.forEach((i,n)=>{
+    const P=LOGO.persos[i], z=P.z, r=RHYTHM[i%RHYTHM.length];
+    const fx=P.cx-P.w*SC/2, fy=P.cy-P.h*SC/2;
     const mvo=el('g',{transform:`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`},root);
     const mv=el('g',{},mvo);
-    const pop=el('g',{class:'pop'},mv); pop.style.setProperty('--pd',(.25+i*.09).toFixed(2)+'s');
+    const pop=el('g',{class:'pop'},mv); pop.style.setProperty('--pd',(.2+n*.08).toFixed(2)+'s');
     const body=el('g',{class:'body pg',tabindex:0,role:'button','aria-label':'Faire sonner : '+P.id,'data-id':P.id},pop);
     const inner=el('g',{transform:`scale(${SC})`},body);
     addShapes(P.shapes,inner);
-    crew.push({i,id:P.id,mv,body,cfg,dx:(cx-500)*.22,w:P.w*SC,h:P.h*SC,fx,fy});
+    // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
+    const cfg={...r, dy:(z-.35)*90, rot:(z-.5)*7*(i%2?1:-1)};
+    crew.push({i,id:P.id,mv,body,cfg,dx:(P.cx-500)*(.04+.08*z),w:P.w*SC,h:P.h*SC});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const W=LOGO.word, K=7.6, ox=(1000-W.w*K)/2;
-  const wg=el('g',{transform:`translate(${ox.toFixed(1)} 310) scale(${K}) translate(${-W.x} ${-W.y})`},root);
+  const W=LOGO.word, K=7.6, ox=(1000-W.w*K)/2, WY=ST.wy;
+  const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY}) scale(${K}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
     p.style.setProperty('--d',(1.15+i*.2).toFixed(2)+'s');
   });
   const T=LOGO.tag;
-  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(310+W.h*K+26).toFixed(1)}) scale(${K}) translate(${-W.x} ${-T.y})`,class:'tg'},root);
+  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(WY+W.h*K+26).toFixed(1)}) scale(${K}) translate(${-W.x} ${-T.y})`,class:'tg'},root);
   addShapes(T.shapes,tg);
 })();
 

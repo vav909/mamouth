@@ -17,6 +17,19 @@ import pymupdf
 IDS = ["tuba", "trompette-1", "flute-1", "batterie", "trompette-2", "flute-2",
        "saxo-bari", "clairon", "saxhorn", "saxo-alto", "trompette-3"]
 
+# Composition d'origine (visuel du site actuel) : centre de chaque musicien relevé
+# sur background.png affiché en 800 px de large -> (x, y, profondeur 0 = fond .. 1 = devant)
+SHOT = {
+    "saxo-alto": (200, 90, .20), "flute-2": (290, 100, .30), "trompette-1": (225, 165, .60),
+    "saxhorn": (380, 60, .10), "batterie": (415, 170, .50), "saxo-bari": (320, 180, .70),
+    "tuba": (485, 65, .10), "trompette-3": (585, 65, .15), "clairon": (505, 190, .75),
+    "trompette-2": (680, 110, .35), "flute-1": (615, 200, .85),
+}
+STAGE_S = 1.5      # échelle des musiciens sur la scène (1000 unités de large)
+STAGE_WY = 426     # position verticale du mot MAMOUTH sur la scène
+def to_stage(x, y):   # même repère que le mot MAMOUTH (790 unités de large)
+    return 105 + (x - 140) * 1.505, 20 + y * 1.505
+
 ici = Path(__file__).parent
 doc = pymupdf.open(ici / "LOGO_MAMOUTH.ai")
 
@@ -81,7 +94,10 @@ clusters.sort(key=lambda c: c[0].x0)
 persos = []
 for n, (r, ids) in enumerate(clusters):
     pid = IDS[n] if n < len(IDS) else f"perso-{n+1}"
+    sx, sy, z = SHOT.get(pid, (400, 150, .5))
+    X, Y = to_stage(sx, sy)
     persos.append({"id": pid, "w": round(r.width, 1), "h": round(r.height, 1),
+                   "cx": round(X, 1), "cy": round(Y, 1), "z": z,
                    "shapes": [shape(dr[i], r.x0, r.y0) for i in sorted(ids)]})
 
 # ---------- Page 2 : logo ----------
@@ -110,7 +126,7 @@ logo = {
 
 (ici / "logo.js").write_text(
     "/* Généré par build-logo.py depuis LOGO_MAMOUTH.ai — ne pas modifier à la main */\n"
-    "const LOGO = " + json.dumps({"persos": persos, **logo}, ensure_ascii=False, separators=(",", ":")) + ";\n",
+    "const LOGO = " + json.dumps({"stage": {"S": STAGE_S, "wy": STAGE_WY}, "persos": persos, **logo}, ensure_ascii=False, separators=(",", ":")) + ";\n",
     encoding="utf-8")
 print(f"{len(persos)} musiciens, {len(logo['word']['letters'])} lettres, {len(logo['tag']['shapes'])} signes de baseline -> logo.js")
 print("Musiciens :", ", ".join(p["id"] for p in persos))

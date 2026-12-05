@@ -55,12 +55,11 @@ def shapes(sh, fill=None):
         add(f'<path d="{s["d"]}" fill="{f}"{eo}/>')
 
 def musicians(ox, oy, sc, tight=True):
-    order = sorted(range(len(LOGO["persos"])), key=lambda i: (i % 2, i))
-    for i in order:
-        P = LOGO["persos"][i]; cx = 70 + i * 86; base = 262 if i % 2 else 178
-        x = ox + (cx - P["w"] * .8 / 2) * sc; y = oy + (base - P["h"] * .8) * sc
+    S = LOGO["stage"]["S"]
+    for P in sorted(LOGO["persos"], key=lambda p: p["z"]):
+        x = ox + (P["cx"] - P["w"] * S / 2) * sc; y = oy + (P["cy"] - P["h"] * S / 2) * sc
         group("musicien-" + P["id"])
-        add(f'<g transform="translate({x:.1f} {y:.1f}) scale({.8*sc:.3f})">'); shapes(P["shapes"]); add("</g>"); end()
+        add(f'<g transform="translate({x:.1f} {y:.1f}) scale({S*sc:.3f})">'); shapes(P["shapes"]); add("</g>"); end()
 
 def wordmark(ox, oy, k):
     Wd, T = LOGO["word"], LOGO["tag"]
@@ -83,10 +82,9 @@ elephant(36, 22, 38); text(86, 50, "MAMOUTH", 24, 800, WHITE, MONT)
 add(f'<circle cx="1380" cy="40" r="23" fill="{YEL}"/>')
 for dy in (-7, 0, 7): rect(1368, 40 + dy - 1.5, 24, 3, NAVY, 1.5)
 end()
-sc = 1.14
-musicians(150, 150, sc)
-ox = 150 + (1000 - LOGO["word"]["w"] * 7.6) / 2 * sc
-wordmark(round(ox, 1), 150 + 310 * sc, round(7.6 * sc, 3))
+sc = 1.1
+musicians(170, 70, sc)
+wordmark(round(170 + (1000 - LOGO["word"]["w"] * 7.6) / 2 * sc, 1), 70 + LOGO["stage"]["wy"] * sc, round(7.6 * sc, 3))
 group("boutons")
 btn(488, 760, 270, 62, "🎺  Fais du bruit !"); btn(786, 760, 200, 62, "Voir les dates", outline=True, color=WHITE)
 end()
