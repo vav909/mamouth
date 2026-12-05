@@ -206,6 +206,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 @keyframes tgin{from{opacity:0}to{opacity:.95}}
 .bubble{position:fixed;z-index:520;pointer-events:none;font:800 1.1rem 'Montserrat',sans-serif;color:var(--forest);background:var(--brass);padding:4px 12px;border-radius:50px;box-shadow:0 4px 0 #c9b800;white-space:nowrap}
 @media(max-width:600px){#stage{margin-top:70px}}
+@media(max-width:700px) and (orientation:portrait){#stage{width:100vw;max-height:calc(100svh - 280px);margin-top:56px}}
 @media(prefers-reduced-motion:reduce){
   .pop{opacity:1}.lt{fill-opacity:1;stroke-width:0;stroke-dasharray:none}.tg{opacity:.95}
 }

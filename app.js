@@ -136,26 +136,42 @@ const EASE={
   back:t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);}
 };
 const crew=[];
+/* Mobile portrait : les musiciens s'empilent en rangées pour occuper tout l'écran */
+const portraitMQ=matchMedia('(max-width:700px) and (orientation:portrait)');
+const MOBILE=portraitMQ.matches;
+portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
+const MROWS=[[110,300,490],[110,300,490],[110,300,490],[200,400]], MY=[125,300,475,645], MS=.88;
+const slot={};
+if(MOBILE){
+  const byZ=LOGO.persos.map((p,i)=>i).sort((a,b)=>LOGO.persos[a].z-LOGO.persos[b].z);
+  let k=0;
+  MROWS.forEach((xs,r)=>{
+    const row=byZ.slice(k,k+xs.length).sort((a,b)=>LOGO.persos[a].cx-LOGO.persos[b].cx); k+=xs.length;
+    row.forEach((i,j)=>{ slot[i]={cx:xs[j],cy:MY[r]+(j%2?18:-12)}; });
+  });
+  stage.setAttribute('viewBox','0 0 600 920');
+}
 (function buildStage(){
   const root=el('g',{},stage);
   // du fond vers l'avant : les musiciens de devant recouvrent ceux de derrière
   const order=LOGO.persos.map((p,i)=>i).sort((a,b)=>LOGO.persos[a].z-LOGO.persos[b].z);
   order.forEach((i,n)=>{
     const P=LOGO.persos[i], z=P.z, r=RHYTHM[i%RHYTHM.length];
-    const fx=P.cx-P.w*SC/2, fy=P.cy-P.h*SC/2;
+    const sc=MOBILE?SC*MS:SC, pos=MOBILE?slot[i]:P;
+    const fx=pos.cx-P.w*sc/2, fy=pos.cy-P.h*sc/2;
     const mvo=el('g',{transform:`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`},root);
     const mv=el('g',{},mvo);
     const pop=el('g',{class:'pop'},mv); pop.style.setProperty('--pd',(.2+n*.08).toFixed(2)+'s');
     const body=el('g',{class:'body pg',tabindex:0,role:'button','aria-label':'Faire sonner : '+P.id,'data-id':P.id},pop);
-    const inner=el('g',{transform:`scale(${SC})`},body);
+    const inner=el('g',{transform:`scale(${sc})`},body);
     addShapes(P.shapes,inner);
     // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
     const cfg={...r, dy:(z-.35)*90, rot:(z-.5)*7*(i%2?1:-1)};
-    crew.push({i,id:P.id,mv,body,cfg,dx:(P.cx-500)*(.04+.08*z),w:P.w*SC,h:P.h*SC});
+    crew.push({i,id:P.id,mv,body,cfg,dx:(pos.cx-(MOBILE?300:500))*(.04+.08*z)*(MOBILE?1.6:1),w:P.w*sc,h:P.h*sc});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const W=LOGO.word, K=7.6, ox=(1000-W.w*K)/2, WY=ST.wy;
+  const W=LOGO.word, K=MOBILE?5:7.6, ox=((MOBILE?600:1000)-W.w*K)/2, WY=MOBILE?790:ST.wy;
   const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY}) scale(${K}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
