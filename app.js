@@ -41,10 +41,6 @@ function burst(x,y,list=['🎵','🎶','🎺','✨','🦣'],n=12){
     e.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d-80}px) scale(${.8+Math.random()}) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove();
   }
 }
-document.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button,a,input,textarea,.pad,.lightbox')) return;
-  burst(e.clientX,e.clientY,['🎵','🎶'],5);
-});
 
 /* ---------- Stampede de mammouths ---------- */
 function stampede(){
@@ -256,27 +252,6 @@ function jiggle(){
     {transform:`translateY(0) rotate(${k%2?-3:3}deg)`,offset:.7},
     {transform:'translateY(0) rotate(0)'}],{duration:420,easing:'ease-out'}),k*55));
 }
-
-/* ---------- Hero : notes flottantes ---------- */
-(function(){
-  const cv=$('#notes'), c=cv.getContext('2d'); let W,H,ps=[],mx=-999,my=-999;
-  const sym=['♪','♫','♩','♬'];
-  function size(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
-  addEventListener('resize',size); size();
-  for(let i=0;i<40;i++) ps.push({x:Math.random()*W,y:Math.random()*H,s:14+Math.random()*34,v:.3+Math.random()*.8,r:Math.random()*6,t:sym[i%4],a:.1+Math.random()*.25});
-  cv.parentElement.addEventListener('pointermove',e=>{ const b=cv.getBoundingClientRect(); mx=e.clientX-b.left; my=e.clientY-b.top; });
-  if(reduce) return;
-  (function loop(){
-    c.clearRect(0,0,W,H);
-    for(const p of ps){
-      p.y-=p.v; p.r+=.01; if(p.y<-40){ p.y=H+40; p.x=Math.random()*W; }
-      const dx=p.x-mx, dy=p.y-my, d=Math.hypot(dx,dy);
-      if(d<120){ p.x+=dx/d*3; p.y+=dy/d*3; }
-      c.save(); c.translate(p.x+Math.sin(p.r)*20,p.y); c.globalAlpha=d<120?.7:p.a; c.fillStyle='#fff038'; c.font=p.s+'px serif'; c.fillText(p.t,0,0); c.restore();
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
 
 /* ---------- Événements ---------- */
 const MOIS=['JAN','FÉV','MAR','AVR','MAI','JUN','JUL','AOÛ','SEP','OCT','NOV','DÉC'];
