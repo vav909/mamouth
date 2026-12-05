@@ -148,7 +148,9 @@ portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload
 const R=1;
 const W=LOGO.word, T=LOGO.tag, K=330/W.w;
 const WY=352;                                   // logo au niveau du bas du batteur (fin du mouvement)
-stage.setAttribute('viewBox',`0 0 350 ${WY+65}`);
+const SIGD=40;                                  // au démarrage la signature est plus basse, elle remonte à WY pendant le scroll
+stage.setAttribute('viewBox',`0 0 350 ${WY+65+SIGD}`);
+let sigG;
 (function buildStage(){
   const root=el('g',{},stage);
   const ids=Object.keys(RING);
@@ -171,12 +173,13 @@ stage.setAttribute('viewBox',`0 0 350 ${WY+65}`);
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
   const ox=(350-W.w*K)/2;
-  const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY.toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-W.y})`},root);
+  sigG=el('g',{},root);
+  const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY.toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-W.y})`},sigG);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
     p.style.setProperty('--d',(1.15+i*.2).toFixed(2)+'s');
   });
-  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(WY+W.h*K*1.17).toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-T.y})`,class:'tg'},root);
+  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(WY+W.h*K*1.17).toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-T.y})`,class:'tg'},sigG);
   addShapes(T.shapes,tg);
 })();
 
@@ -187,6 +190,7 @@ function updateCrew(){
   ticking=false;
   const hero=$('#accueil'), vh=innerHeight;
   const p=calmMotion.matches?1:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.35)));
+  sigG.style.transform=`translateY(${(SIGD*(1-EASE.inout(Math.min(1,p)))).toFixed(1)}px)`;
   for(const c of crew){
     const t=Math.max(0,Math.min(1,(p-c.cfg.delay)/c.cfg.dur));
     const e=1-EASE[c.cfg.ease](t);                 // 1 = écarté (haut de page), 0 = maquette (en défilant)

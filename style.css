@@ -95,7 +95,8 @@ kbd{background:var(--forest);color:var(--cream);padding:2px 8px;border-radius:6p
 .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .events h4{font:700 16px/normal 'Montserrat',sans-serif;text-transform:uppercase}
 .events .where{font:700 15px/normal 'Roboto';color:#fff}
-.events p{font:400 15px/normal 'Roboto'}
+.events p{font:400 15px/normal 'Roboto';opacity:.6}
+.events p.where{opacity:1}
 .empty{opacity:.7;font-style:italic;list-style:none}
 .tbc{font:700 .7rem 'Roboto';text-transform:uppercase;font-style:normal;background:var(--brass);color:var(--forest);padding:2px 8px;border-radius:50px;vertical-align:middle;letter-spacing:.05em}
 
@@ -212,7 +213,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 .tg{fill:#fff;opacity:0;animation:tgin .9s ease forwards;animation-delay:3.1s}
 @keyframes tgin{from{opacity:0}to{opacity:.95}}
 .bubble{position:fixed;z-index:520;pointer-events:none;font:800 1.1rem 'Montserrat',sans-serif;color:var(--forest);background:var(--brass);padding:4px 12px;border-radius:50px;box-shadow:0 4px 0 #c9b800;white-space:nowrap}
-@media(max-width:700px) and (orientation:portrait){#stage{width:calc(100vw - 40px);height:auto;max-width:none;margin-top:64px}}
+@media(max-width:700px) and (orientation:portrait){#stage{width:calc(100vw - 40px);height:auto;max-width:none;margin-top:64px}.hero-in{margin-top:100px}}
 @media(prefers-reduced-motion:reduce){
   .pop{opacity:1}.lt{fill-opacity:1;stroke-width:0;stroke-dasharray:none}.tg{opacity:.95}
 }
@@ -230,7 +231,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 /* ===== Hero ordinateur : illustrations bien plus grandes ===== */
 @media(min-width:701px){
   .pin{justify-content:flex-start}
-  #stage{height:calc(100svh - 150px);max-height:none;max-width:96vw;margin-top:54px}
+  #stage{height:calc(100svh - 234px);max-height:none;max-width:96vw;margin-top:50px}
   .hero-in{position:absolute;bottom:14px;left:0;right:0;margin:0;padding:0 22px}
   .hero-in .cta{margin:0 0 6px}
   .hero-in .btn.big{padding:11px 26px}
