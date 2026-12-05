@@ -140,16 +140,11 @@ const crew=[];
 const portraitMQ=matchMedia('(max-width:700px) and (orientation:portrait)');
 const MOBILE=portraitMQ.matches;
 portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
-const MROWS=[[110,300,490],[110,300,490],[110,300,490],[200,400]], MY=[125,300,475,645], MS=.88;
+const MS=1, KX=.5, KY=1.45, CY0=255;   // même groupe resserré, mais plus grand : x comprimé, y étiré
 const slot={};
 if(MOBILE){
-  const byZ=LOGO.persos.map((p,i)=>i).sort((a,b)=>LOGO.persos[a].z-LOGO.persos[b].z);
-  let k=0;
-  MROWS.forEach((xs,r)=>{
-    const row=byZ.slice(k,k+xs.length).sort((a,b)=>LOGO.persos[a].cx-LOGO.persos[b].cx); k+=xs.length;
-    row.forEach((i,j)=>{ slot[i]={cx:xs[j],cy:MY[r]+(j%2?18:-12)}; });
-  });
-  stage.setAttribute('viewBox','0 0 600 920');
+  LOGO.persos.forEach((P,i)=>{ slot[i]={cx:300+(P.cx-500)*KX, cy:CY0+(P.cy-210)*KY}; });
+  stage.setAttribute('viewBox','-15 0 630 700');
 }
 (function buildStage(){
   const root=el('g',{},stage);
@@ -171,7 +166,7 @@ if(MOBILE){
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const W=LOGO.word, K=MOBILE?5:7.6, ox=((MOBILE?600:1000)-W.w*K)/2, WY=MOBILE?790:ST.wy;
+  const W=LOGO.word, K=MOBILE?5:7.6, ox=((MOBILE?600:1000)-W.w*K)/2, WY=MOBILE?565:ST.wy;
   const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY}) scale(${K}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
