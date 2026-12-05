@@ -141,6 +141,14 @@ const RING={
   'batterie':[196.8,255.7,103.7,9.26],  'trompette-1':[70.4,216.1,105.4,-21.81], 'saxo-bari':[93.8,276,87.9,-18.14],
   'flute-1':[293.5,188.1,81.4,17.63],   'clairon':[266.4,260.2,78.8,27.83]
 };
+/* Écran 1 de la maquette (haut de page) : mêmes musiciens, sans rotation, un peu plus petits.
+   Centre (x décalé de +3,78 pour le même repère que le cercle), taille du dessin. */
+const START={
+  'tuba':[190.8,75.1,79.0],        'saxhorn':[93.0,74.7,100.3],      'trompette-3':[271.0,94.8,115.5],
+  'saxo-alto':[52.2,119.1,88.3],   'flute-2':[122.0,152.4,99.5],     'trompette-2':[238.9,149.1,175.7],
+  'batterie':[202.0,234.3,113.6],  'trompette-1':[61.5,197.4,115.5], 'saxo-bari':[93.8,255.7,96.3],
+  'flute-1':[301.6,186.6,89.2],    'clairon':[264.6,243.4,86.4]
+};
 /* Même composition centrée sur mobile et ordinateur : cercle, puis signature dessous (la taille est gérée en CSS). */
 const portraitMQ=matchMedia('(max-width:700px) and (orientation:portrait)');
 const MOBILE=portraitMQ.matches;
@@ -167,8 +175,8 @@ let sigG;
     const inner=el('g',{transform:`scale(${sc.toFixed(4)})`},body);
     addShapes(P.shapes,inner);
     // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
-    const cfg={...r, dy:(z-.35)*50, rot:(z-.5)*12*(i%2?1:-1)};
-    crew.push({i,id:P.id,mv,body,cfg,dx:(cx-175)*(.05+.10*z),w:P.w*sc,h:P.h*sc});
+    const [sx,sy,sg]=START[id];
+    crew.push({i,id:P.id,mv,body,cfg:r,sdx:(sx-rx)*R,sdy:(sy-ry)*R,erot:rot,ds:sg/gw-1,w:P.w*sc,h:P.h*sc});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
@@ -194,7 +202,7 @@ function updateCrew(){
   for(const c of crew){
     const t=Math.max(0,Math.min(1,(p-c.cfg.delay)/c.cfg.dur));
     const e=1-EASE[c.cfg.ease](t);                 // 1 = écarté (haut de page), 0 = maquette (en défilant)
-    c.mv.style.transform=`translate(${(c.dx*e).toFixed(1)}px,${(c.cfg.dy*e).toFixed(1)}px) rotate(${(c.cfg.rot*e).toFixed(1)}deg) scale(${(1-.16*e).toFixed(3)})`;
+    c.mv.style.transform=`translate(${(c.sdx*e).toFixed(2)}px,${(c.sdy*e).toFixed(2)}px) rotate(${(-c.erot*e).toFixed(2)}deg) scale(${(1+c.ds*e).toFixed(4)})`;
   }
 }
 const requestUpdate=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(updateCrew); } };
