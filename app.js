@@ -136,44 +136,55 @@ const EASE={
   back:t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);}
 };
 const crew=[];
-/* Mobile portrait : les musiciens s'empilent en rangées pour occuper tout l'écran */
+/* Mise en page maquette Figma : les musiciens forment un cercle autour de l'éléphant.
+   Coordonnées dans un cadre de 350×355 (centre, taille du dessin non pivoté, rotation en °),
+   dans l'ordre d'empilement du fond vers l'avant. */
+const RING={
+  'tuba':[191.3,72.9,72.2,-8.09],       'saxhorn':[103.9,78,91.5,12.07],     'trompette-3':[262.9,79.9,105.4,-18.54],
+  'saxo-alto':[59.4,131.4,80.6,0],      'flute-2':[141.7,149.8,90.9,-17.52], 'trompette-2':[253.4,143.2,160.4,-16.72],
+  'batterie':[196.8,255.7,103.7,9.26],  'trompette-1':[70.4,216.1,105.4,-21.81], 'saxo-bari':[93.8,276,87.9,-18.14],
+  'flute-1':[293.5,188.1,81.4,17.63],   'clairon':[266.4,260.2,78.8,27.83]
+};
+/* Portrait mobile : cercle à l'échelle 1, signature dessous. Sinon (ordinateur) : cercle agrandi à gauche, signature à droite. */
 const portraitMQ=matchMedia('(max-width:700px) and (orientation:portrait)');
 const MOBILE=portraitMQ.matches;
 portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
-const MS=1, KX=.5, KY=1.45, CY0=255;   // même groupe resserré, mais plus grand : x comprimé, y étiré
-const slot={};
-if(MOBILE){
-  LOGO.persos.forEach((P,i)=>{ slot[i]={cx:300+(P.cx-500)*KX, cy:CY0+(P.cy-210)*KY}; });
-  stage.setAttribute('viewBox','-15 0 630 700');
-}
+const R=MOBILE?1:1.5;                                 // échelle du cercle
+const RW=350*R, RH=355*R;                             // taille du cadre du cercle
+const GAP=50, SIGW=480;                               // bureau : espace et largeur de la signature
+const W=LOGO.word, T=LOGO.tag;
+const K=MOBILE?330/W.w:SIGW/W.w;                      // échelle de la signature
+const SIGH=W.h*K*1.17+T.h*K;                          // hauteur MAMOUTH + baseline
+const VBW=MOBILE?350:RW+GAP+SIGW, VBH=MOBILE?486:RH;
+stage.setAttribute('viewBox',`0 0 ${VBW} ${VBH}`);
 (function buildStage(){
   const root=el('g',{},stage);
-  // du fond vers l'avant : les musiciens de devant recouvrent ceux de derrière
-  const order=LOGO.persos.map((p,i)=>i).sort((a,b)=>LOGO.persos[a].z-LOGO.persos[b].z);
-  order.forEach((i,n)=>{
+  const ids=Object.keys(RING);
+  ids.forEach((id,n)=>{
+    const i=LOGO.persos.findIndex(p=>p.id===id); if(i<0) return;
     const P=LOGO.persos[i], z=P.z, r=RHYTHM[i%RHYTHM.length];
-    const sc=MOBILE?SC*MS:SC, pos=MOBILE?slot[i]:P;
-    const fx=pos.cx-P.w*sc/2, fy=pos.cy-P.h*sc/2;
-    const mvo=el('g',{transform:`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`},root);
+    const [rx,ry,gw,rot]=RING[id], k=gw/P.w;
+    const cx=rx*R, cy=ry*R, sc=k*R;
+    const mvo=el('g',{transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`},root);
     const mv=el('g',{},mvo);
-    const pop=el('g',{class:'pop'},mv); pop.style.setProperty('--pd',(.2+n*.08).toFixed(2)+'s');
+    const rg=el('g',{transform:`rotate(${rot}) translate(${(-P.w*sc/2).toFixed(1)} ${(-P.h*sc/2).toFixed(1)})`},mv);
+    const pop=el('g',{class:'pop'},rg); pop.style.setProperty('--pd',(.2+n*.08).toFixed(2)+'s');
     const body=el('g',{class:'body pg',tabindex:0,role:'button','aria-label':'Faire sonner : '+P.id,'data-id':P.id},pop);
-    const inner=el('g',{transform:`scale(${sc})`},body);
+    const inner=el('g',{transform:`scale(${sc.toFixed(4)})`},body);
     addShapes(P.shapes,inner);
     // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
-    const cfg={...r, dy:(z-.35)*90, rot:(z-.5)*7*(i%2?1:-1)};
-    crew.push({i,id:P.id,mv,body,cfg,dx:(pos.cx-(MOBILE?300:500))*(.04+.08*z)*(MOBILE?1.6:1),w:P.w*sc,h:P.h*sc});
+    const cfg={...r, dy:(z-.35)*60*R, rot:(z-.5)*7*(i%2?1:-1)};
+    crew.push({i,id:P.id,mv,body,cfg,dx:(cx-RW/2)*(.04+.08*z),w:P.w*sc,h:P.h*sc});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const W=LOGO.word, K=MOBILE?5:7.6, ox=((MOBILE?600:1000)-W.w*K)/2, WY=MOBILE?565:ST.wy;
-  const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY}) scale(${K}) translate(${-W.x} ${-W.y})`},root);
+  const ox=MOBILE?(350-W.w*K)/2:RW+GAP, WY=MOBILE?421:(RH-SIGH)/2;
+  const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY.toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
     p.style.setProperty('--d',(1.15+i*.2).toFixed(2)+'s');
   });
-  const T=LOGO.tag;
-  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(WY+W.h*K+26).toFixed(1)}) scale(${K}) translate(${-W.x} ${-T.y})`,class:'tg'},root);
+  const tg=el('g',{transform:`translate(${ox.toFixed(1)} ${(WY+W.h*K*1.17).toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-T.y})`,class:'tg'},root);
   addShapes(T.shapes,tg);
 })();
 
@@ -183,10 +194,10 @@ let ticking=false;
 function updateCrew(){
   ticking=false;
   const hero=$('#accueil'), vh=innerHeight;
-  const p=calmMotion.matches?1:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.8)));
+  const p=calmMotion.matches?0:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.8)));
   for(const c of crew){
     const t=Math.max(0,Math.min(1,(p-c.cfg.delay)/c.cfg.dur));
-    const e=1-EASE[c.cfg.ease](t);                 // 1 = écarté, 0 = serré
+    const e=.4*EASE[c.cfg.ease](t);                // 0 = maquette (haut de page), s'écarte doucement en défilant
     c.mv.style.transform=`translate(${(c.dx*e).toFixed(1)}px,${(c.cfg.dy*e).toFixed(1)}px) rotate(${(c.cfg.rot*e).toFixed(1)}deg)`;
   }
 }

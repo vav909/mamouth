@@ -191,7 +191,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 .hero-in .cta{margin:14px 0 10px}
 .navlogo{height:34px;width:34px}
 .navlogo path{fill:#fff}
-#stage{position:relative;width:min(94vw,900px);height:auto;max-height:calc(100svh - 190px);overflow:visible;margin-top:56px}
+#stage{position:relative;width:min(94vw,1100px);height:auto;max-height:calc(100svh - 260px);overflow:visible;margin-top:56px}
 .pg{cursor:pointer;outline:none}
 .pg:focus-visible .body{filter:drop-shadow(0 0 6px #fff038)}
 .pg:hover .body{filter:brightness(1.15) drop-shadow(0 4px 8px rgba(0,0,40,.4))}
@@ -205,8 +205,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 .tg{fill:#fff;opacity:0;animation:tgin .9s ease forwards;animation-delay:3.1s}
 @keyframes tgin{from{opacity:0}to{opacity:.95}}
 .bubble{position:fixed;z-index:520;pointer-events:none;font:800 1.1rem 'Montserrat',sans-serif;color:var(--forest);background:var(--brass);padding:4px 12px;border-radius:50px;box-shadow:0 4px 0 #c9b800;white-space:nowrap}
-@media(max-width:600px){#stage{margin-top:70px}}
-@media(max-width:700px) and (orientation:portrait){#stage{width:100vw;max-height:calc(100svh - 280px);margin-top:56px}}
+@media(max-width:700px) and (orientation:portrait){#stage{width:calc(100vw - 40px);max-height:none;margin-top:64px}}
 @media(prefers-reduced-motion:reduce){
   .pop{opacity:1}.lt{fill-opacity:1;stroke-width:0;stroke-dasharray:none}.tg{opacity:.95}
 }
