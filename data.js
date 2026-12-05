@@ -28,9 +28,13 @@ const SITE = {
   /* PHOTOS — mettez vos images dans le dossier /photos puis ajoutez une ligne.
      cat : un mot pour filtrer (concert, défilé, coulisses...) */
   photos: [
-    { src: "photos/01.jpg", titre: "Octobre rose",   cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/DeWclUniB69/" },
-    { src: "photos/02.jpg", titre: "Melun fête son Brie", cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/Dd6q5JsCPtO/" },
-    { src: "photos/03.jpg", titre: "Août 2026",      cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/Dca8kgdiBR4/" }
+    { src: "photos/01.jpg", titre: "Tous en bleu !", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeCi7rnDByC/" },
+    { src: "photos/02.jpg", titre: "Sax baryton et caisse claire", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeCh6icjMbM/" },
+    { src: "photos/03.jpg", titre: "Flûte, clarinette et grands sourires", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeCilK0jPmQ/" },
+    { src: "photos/04.jpg", titre: "Trombone fleuri", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeChVPtDDSV/" },
+    { src: "photos/05.jpg", titre: "Clarinette", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeCiBmbjLmn/" },
+    { src: "photos/06.jpg", titre: "Trompette", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeCiKObDBL9/" },
+    { src: "photos/07.jpg", titre: "Trompette piccolo", cat: "fanfarons", credit: "@photographyjsn", lien: "https://www.instagram.com/photographyjsn/p/DeChzVpjAod/" }
   ],
 
   /* VIDÉOS YouTube — id = la partie après v= dans l'adresse (ex: dQw4w9WgXcQ) */

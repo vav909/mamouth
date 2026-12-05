@@ -313,7 +313,7 @@ function renderPhotos(filter='tout'){
   $('#gallery').innerHTML=shown.map((p,k)=>`<div class="ph" data-k="${k}">${imgHtml(p,p.i)}<div class="cap">${esc(p.titre)}</div></div>`).join('');
   $$('.ph').forEach(el=>el.addEventListener('click',()=>openLb(+el.dataset.k)));
 }
-function showLb(){ const p=shown[cur]; $('#lbImg').innerHTML=imgHtml(p,p.i); $('#lbCap').innerHTML=esc(p.titre)+'  ('+(cur+1)+'/'+shown.length+')'+(p.lien?` · <a href="${esc(p.lien)}" target="_blank" rel="noopener" style="color:#fff038">Voir sur Instagram</a>`:''); }
+function showLb(){ const p=shown[cur]; $('#lbImg').innerHTML=imgHtml(p,p.i); $('#lbCap').innerHTML=esc(p.titre)+'  ('+(cur+1)+'/'+shown.length+')'+(p.credit?` · Photo : ${esc(p.credit)}`:'')+(p.lien?` · <a href="${esc(p.lien)}" target="_blank" rel="noopener" style="color:#fff038">Voir sur Instagram</a>`:''); }
 function openLb(k){ cur=k; $('#lightbox').hidden=false; showLb(); }
 function closeLb(){ $('#lightbox').hidden=true; }
 const step=d=>{ cur=(cur+d+shown.length)%shown.length; showLb(); };
