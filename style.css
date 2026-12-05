@@ -190,7 +190,7 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 .tbc{font:700 .7rem 'Roboto';text-transform:uppercase;font-style:normal;background:var(--brass);color:var(--forest);padding:2px 8px;border-radius:50px;vertical-align:middle;letter-spacing:.05em}
 
 /* ===== Scène d'accueil : logo dessiné + musiciens parallaxe ===== */
-.hero{display:block;min-height:0;height:210vh;overflow:visible;place-items:unset}
+.hero{display:block;min-height:0;height:140vh;overflow:visible;place-items:unset}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--forest)}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero h1.sr{position:absolute;animation:none;margin:0;text-shadow:none}
@@ -218,3 +218,22 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 }
 .tg path{fill:#fff}
 .more{margin-top:30px}
+
+/* ===== Galerie : grille de rectangles réguliers ===== */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;columns:auto}
+.ph{margin:0;break-inside:auto;aspect-ratio:4/3;background:var(--moss)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.ph .fake{aspect-ratio:auto;width:100%;height:100%}
+.more-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,14,148,.6);color:#fff;font:800 clamp(2rem,6vw,3.2rem) 'Montserrat',sans-serif;pointer-events:none}
+@media(min-width:701px){.gallery{grid-template-columns:repeat(3,1fr);gap:16px;columns:auto}}
+
+/* ===== Hero ordinateur : illustrations bien plus grandes ===== */
+@media(min-width:701px){
+  .pin{justify-content:flex-start}
+  #stage{height:calc(100svh - 150px);max-height:none;max-width:96vw;margin-top:54px}
+  .hero-in{position:absolute;bottom:14px;left:0;right:0;margin:0;padding:0 22px}
+  .hero-in .cta{margin:0 0 6px}
+  .hero-in .btn.big{padding:11px 26px}
+  .hero-in .hint{margin:0;font-size:.82rem}
+  .scroll{left:auto;right:30px;bottom:22px;translate:none}
+}

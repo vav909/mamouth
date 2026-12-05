@@ -151,7 +151,8 @@ const MOBILE=portraitMQ.matches;
 portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
 const R=1;
 const W=LOGO.word, T=LOGO.tag, K=330/W.w;
-stage.setAttribute('viewBox','0 0 350 486');
+const WY=352;                                   // logo au niveau du bas du batteur (fin du mouvement)
+stage.setAttribute('viewBox',`0 0 350 ${WY+65}`);
 (function buildStage(){
   const root=el('g',{},stage);
   const ids=Object.keys(RING);
@@ -173,7 +174,7 @@ stage.setAttribute('viewBox','0 0 350 486');
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const ox=(350-W.w*K)/2, WY=421;
+  const ox=(350-W.w*K)/2;
   const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY.toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
@@ -189,7 +190,7 @@ let ticking=false;
 function updateCrew(){
   ticking=false;
   const hero=$('#accueil'), vh=innerHeight;
-  const p=calmMotion.matches?1:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.8)));
+  const p=calmMotion.matches?1:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.35)));
   for(const c of crew){
     const t=Math.max(0,Math.min(1,(p-c.cfg.delay)/c.cfg.dur));
     const e=1-EASE[c.cfg.ease](t);                 // 1 = écarté (haut de page), 0 = maquette (en défilant)
@@ -305,14 +306,22 @@ let cur=0, shown=[], PHOTOS=SITE.photos;
 function fake(p,i){ return `<div class="fake" style="background:${COLORS[i%6]};--ar:${RATIOS[i%3]}"><div>📷<small>${esc(p.titre)}</small></div></div>`; }
 function imgHtml(p,i){ return `<img src="${esc(p.src)}" alt="${esc(p.titre)}" loading="lazy" onerror="this.outerHTML=window.__fake(${i})">`; }
 window.__fake=i=>fake(PHOTOS[i],i);
-function renderPhotos(filter='tout'){
+const galleryMQ=matchMedia('(min-width:701px)');   // 3 colonnes sur ordinateur, 2 sur mobile
+let photoFilter='tout';
+function renderPhotos(filter=photoFilter){
+  photoFilter=filter;
   const cats=['tout',...new Set(PHOTOS.map(p=>p.cat))];
   $('#photoFilters').innerHTML=cats.length<=2?'':cats.map(c=>`<button class="${c===filter?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   $$('#photoFilters button').forEach(b=>b.addEventListener('click',()=>renderPhotos(b.dataset.c)));
   shown=PHOTOS.map((p,i)=>({...p,i})).filter(p=>filter==='tout'||p.cat===filter);
-  $('#gallery').innerHTML=shown.map((p,k)=>`<div class="ph" data-k="${k}">${imgHtml(p,p.i)}<div class="cap">${esc(p.titre)}</div></div>`).join('');
+  // on n'affiche que des rangées complètes : le rectangle reste régulier, le reste s'ouvre dans la visionneuse
+  const cols=galleryMQ.matches?3:2;
+  const nVis=shown.length>=cols?Math.floor(shown.length/cols)*cols:shown.length;
+  const hidden=shown.length-nVis;
+  $('#gallery').innerHTML=shown.slice(0,nVis).map((p,k)=>`<div class="ph" data-k="${k}">${imgHtml(p,p.i)}<div class="cap">${esc(p.titre)}</div>${hidden&&k===nVis-1?`<span class="more-ov">+${hidden}</span>`:''}</div>`).join('');
   $$('.ph').forEach(el=>el.addEventListener('click',()=>openLb(+el.dataset.k)));
 }
+galleryMQ.addEventListener('change',()=>renderPhotos());
 function showLb(){ const p=shown[cur]; $('#lbImg').innerHTML=imgHtml(p,p.i); $('#lbCap').innerHTML=esc(p.titre)+'  ('+(cur+1)+'/'+shown.length+')'+(p.credit?` · Photo : ${esc(p.credit)}`:'')+(p.lien?` · <a href="${esc(p.lien)}" target="_blank" rel="noopener" style="color:#fff038">Voir sur Instagram</a>`:''); }
 function openLb(k){ cur=k; $('#lightbox').hidden=false; showLb(); }
 function closeLb(){ $('#lightbox').hidden=true; }
