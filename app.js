@@ -145,18 +145,13 @@ const RING={
   'batterie':[196.8,255.7,103.7,9.26],  'trompette-1':[70.4,216.1,105.4,-21.81], 'saxo-bari':[93.8,276,87.9,-18.14],
   'flute-1':[293.5,188.1,81.4,17.63],   'clairon':[266.4,260.2,78.8,27.83]
 };
-/* Portrait mobile : cercle à l'échelle 1, signature dessous. Sinon (ordinateur) : cercle agrandi à gauche, signature à droite. */
+/* Même composition centrée sur mobile et ordinateur : cercle, puis signature dessous (la taille est gérée en CSS). */
 const portraitMQ=matchMedia('(max-width:700px) and (orientation:portrait)');
 const MOBILE=portraitMQ.matches;
 portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
-const R=MOBILE?1:1.5;                                 // échelle du cercle
-const RW=350*R, RH=355*R;                             // taille du cadre du cercle
-const GAP=50, SIGW=480;                               // bureau : espace et largeur de la signature
-const W=LOGO.word, T=LOGO.tag;
-const K=MOBILE?330/W.w:SIGW/W.w;                      // échelle de la signature
-const SIGH=W.h*K*1.17+T.h*K;                          // hauteur MAMOUTH + baseline
-const VBW=MOBILE?350:RW+GAP+SIGW, VBH=MOBILE?486:RH;
-stage.setAttribute('viewBox',`0 0 ${VBW} ${VBH}`);
+const R=1;
+const W=LOGO.word, T=LOGO.tag, K=330/W.w;
+stage.setAttribute('viewBox','0 0 350 486');
 (function buildStage(){
   const root=el('g',{},stage);
   const ids=Object.keys(RING);
@@ -173,12 +168,12 @@ stage.setAttribute('viewBox',`0 0 ${VBW} ${VBH}`);
     const inner=el('g',{transform:`scale(${sc.toFixed(4)})`},body);
     addShapes(P.shapes,inner);
     // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
-    const cfg={...r, dy:(z-.35)*60*R, rot:(z-.5)*7*(i%2?1:-1)};
-    crew.push({i,id:P.id,mv,body,cfg,dx:(cx-RW/2)*(.04+.08*z),w:P.w*sc,h:P.h*sc});
+    const cfg={...r, dy:(z-.35)*50, rot:(z-.5)*12*(i%2?1:-1)};
+    crew.push({i,id:P.id,mv,body,cfg,dx:(cx-175)*(.05+.10*z),w:P.w*sc,h:P.h*sc});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
-  const ox=MOBILE?(350-W.w*K)/2:RW+GAP, WY=MOBILE?421:(RH-SIGH)/2;
+  const ox=(350-W.w*K)/2, WY=421;
   const wg=el('g',{transform:`translate(${ox.toFixed(1)} ${WY.toFixed(1)}) scale(${K.toFixed(4)}) translate(${-W.x} ${-W.y})`},root);
   W.letters.forEach((sh,i)=>{
     const p=el('path',{d:sh.d,class:'lt',pathLength:1},wg);
@@ -194,11 +189,11 @@ let ticking=false;
 function updateCrew(){
   ticking=false;
   const hero=$('#accueil'), vh=innerHeight;
-  const p=calmMotion.matches?0:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.8)));
+  const p=calmMotion.matches?1:Math.max(0,Math.min(1.2,-hero.getBoundingClientRect().top/(vh*.8)));
   for(const c of crew){
     const t=Math.max(0,Math.min(1,(p-c.cfg.delay)/c.cfg.dur));
-    const e=.4*EASE[c.cfg.ease](t);                // 0 = maquette (haut de page), s'écarte doucement en défilant
-    c.mv.style.transform=`translate(${(c.dx*e).toFixed(1)}px,${(c.cfg.dy*e).toFixed(1)}px) rotate(${(c.cfg.rot*e).toFixed(1)}deg)`;
+    const e=1-EASE[c.cfg.ease](t);                 // 1 = écarté (haut de page), 0 = maquette (en défilant)
+    c.mv.style.transform=`translate(${(c.dx*e).toFixed(1)}px,${(c.cfg.dy*e).toFixed(1)}px) rotate(${(c.cfg.rot*e).toFixed(1)}deg) scale(${(1-.16*e).toFixed(3)})`;
   }
 }
 const requestUpdate=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(updateCrew); } };
@@ -306,19 +301,19 @@ $$('[data-ev]').forEach(b=>b.addEventListener('click',()=>{ $$('[data-ev]').forE
 /* ---------- Photos ---------- */
 const COLORS=['#0028f8','#0a1fc0','#2f4bff','#000e94','#1a35e0','#0020c8'];
 const RATIOS=['4/3','3/4','1/1','4/5','16/10'];
-let cur=0, shown=[];
+let cur=0, shown=[], PHOTOS=SITE.photos;
 function fake(p,i){ return `<div class="fake" style="background:linear-gradient(135deg,${COLORS[i%6]},#000e94);--ar:${RATIOS[i%5]}"><div>📷<small>${esc(p.titre)}</small></div></div>`; }
 function imgHtml(p,i){ return `<img src="${esc(p.src)}" alt="${esc(p.titre)}" loading="lazy" onerror="this.outerHTML=window.__fake(${i})">`; }
-window.__fake=i=>fake(SITE.photos[i],i);
+window.__fake=i=>fake(PHOTOS[i],i);
 function renderPhotos(filter='tout'){
-  const cats=['tout',...new Set(SITE.photos.map(p=>p.cat))];
-  $('#photoFilters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const cats=['tout',...new Set(PHOTOS.map(p=>p.cat))];
+  $('#photoFilters').innerHTML=cats.length<=2?'':cats.map(c=>`<button class="${c===filter?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   $$('#photoFilters button').forEach(b=>b.addEventListener('click',()=>renderPhotos(b.dataset.c)));
-  shown=SITE.photos.map((p,i)=>({...p,i})).filter(p=>filter==='tout'||p.cat===filter);
+  shown=PHOTOS.map((p,i)=>({...p,i})).filter(p=>filter==='tout'||p.cat===filter);
   $('#gallery').innerHTML=shown.map((p,k)=>`<div class="ph" data-k="${k}">${imgHtml(p,p.i)}<div class="cap">${esc(p.titre)}</div></div>`).join('');
   $$('.ph').forEach(el=>el.addEventListener('click',()=>openLb(+el.dataset.k)));
 }
-function showLb(){ const p=shown[cur]; $('#lbImg').innerHTML=imgHtml(p,p.i); $('#lbCap').textContent=p.titre+'  ('+(cur+1)+'/'+shown.length+')'; }
+function showLb(){ const p=shown[cur]; $('#lbImg').innerHTML=imgHtml(p,p.i); $('#lbCap').innerHTML=esc(p.titre)+'  ('+(cur+1)+'/'+shown.length+')'+(p.lien?` · <a href="${esc(p.lien)}" target="_blank" rel="noopener" style="color:#fff038">Voir sur Instagram</a>`:''); }
 function openLb(k){ cur=k; $('#lightbox').hidden=false; showLb(); }
 function closeLb(){ $('#lightbox').hidden=true; }
 const step=d=>{ cur=(cur+d+shown.length)%shown.length; showLb(); };
@@ -327,6 +322,21 @@ $('#lightbox').addEventListener('click',e=>{ if(e.target.id==='lightbox') closeL
 document.addEventListener('keydown',e=>{ if($('#lightbox').hidden) return; if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
 let sx=0; $('#lightbox').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 $('#lightbox').addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>50) step(d>0?-1:1); });
+
+/* ---------- Galerie alimentée par Instagram (flux JSON : Behold, API Instagram…) ---------- */
+async function loadInstagram(){
+  const url=SITE.fluxInstagram; if(!url) return;
+  try{
+    const r=await fetch(url); if(!r.ok) throw new Error(r.status);
+    const j=await r.json(), arr=Array.isArray(j)?j:(j.posts||j.data||[]);
+    const items=arr.map(p=>({
+      src:(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.thumbnail_url||p.mediaUrl||p.media_url,
+      titre:String(p.caption||'').split(/\r?\n/)[0].slice(0,90)||'Sur Instagram',
+      cat:'instagram', lien:p.permalink
+    })).filter(p=>p.src);
+    if(items.length){ PHOTOS=items; renderPhotos(); }
+  }catch(e){ /* flux indisponible : on garde la galerie locale */ }
+}
 
 /* ---------- Vidéos (chargées au clic = RGPD + rapide) ---------- */
 $('#videoGrid').innerHTML=SITE.videos.map(v=>v.id
@@ -347,7 +357,7 @@ $$('.pad').forEach(p=>p.addEventListener('pointerdown',()=>play(+p.dataset.i)));
 document.addEventListener('keydown',e=>{ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/input|textarea/i.test(e.target.tagName)) return; const i=KEYS.indexOf(e.key.toLowerCase()); if(i>-1) play(i); });
 
 /* ---------- Contact ---------- */
-$('#lnkFb').href=SITE.facebook; $('#lnkIg').href=SITE.instagram;
+$('#igLink').href=SITE.instagram; $('#lnkFb').href=SITE.facebook; $('#lnkIg').href=SITE.instagram;
 $('#lnkMail').href='mailto:'+SITE.email; $('#lnkMail').textContent=SITE.email;
 $('#form').addEventListener('submit',e=>{
   e.preventDefault(); const f=new FormData(e.target);
@@ -356,5 +366,5 @@ $('#form').addEventListener('submit',e=>{
 });
 $('#year').textContent=new Date().getFullYear();
 
-renderEvents(); renderPhotos(); observeReveal();
+renderEvents(); renderPhotos(); loadInstagram(); observeReveal();
 })();
