@@ -287,10 +287,10 @@ function renderEvents(){
   const list=evMode==='future'?future:past;
   const hh=e=>e.sansHeure?'':String(e.d.getHours()).padStart(2,'0')+'h'+String(e.d.getMinutes()).padStart(2,'0');
   const where=e=>[e.lieu,hh(e)].filter(Boolean).join(' · ')||'Détails bientôt';
-  $('#eventList').innerHTML=list.length?list.map(e=>`<li class="reveal in"><div class="date"><b>${e.d.getDate()}</b><span>${MOIS[e.d.getMonth()]} ${e.d.getFullYear()}</span></div><div><h4>${esc(e.titre)}${e.aConfirmer?' <em class="tbc">à confirmer</em>':''}</h4><p class="where">📍 ${esc(where(e))}</p><p>${esc(e.desc||'')}</p></div></li>`).join(''):'<li class="empty">Rien pour le moment… mais on répète !</li>';
+  $('#eventList').innerHTML=list.length?list.map(e=>`<li class="reveal in"><div class="date"><b>${e.d.getDate()}</b><span>${MOIS[e.d.getMonth()]} ${e.d.getFullYear()}</span></div><div class="info"><h4>${esc(e.titre)}${e.aConfirmer?' <em class="tbc">à confirmer</em>':''}</h4><p class="where">📍 ${esc(where(e))}</p><p>${esc(e.desc||'')}</p></div></li>`).join(''):'<li class="empty">Rien pour le moment… mais on répète !</li>';
   const n=future[0], box=$('#next');
   if(!n){ box.innerHTML='<h3>🦣 On prépare la suite…</h3><p>Suivez-nous sur les réseaux !</p>'; return; }
-  box.innerHTML=`<p>Prochain concert</p><h3>${esc(n.titre)}${n.lieu?' — '+esc(n.lieu):''}</h3><div class="cd"><div><b id="cdD">0</b><span>jours</span></div><div><b id="cdH">0</b><span>heures</span></div><div><b id="cdM">0</b><span>min</span></div><div><b id="cdS">0</b><span>sec</span></div></div>`;
+  box.innerHTML=`<p>Prochain concert</p><h3>${esc(n.titre)}${n.lieu?' — '+esc(n.lieu):''}</h3><div class="cd"><div><b id="cdD">0</b><span>JOURS</span></div><div><b id="cdH">0</b><span>HEURES</span></div><div><b id="cdM">0</b><span>MIN</span></div><div><b id="cdS">0</b><span>SEC</span></div></div>`;
   clearInterval(renderEvents.t);
   const tick=()=>{ let s=Math.max(0,(n.d-Date.now())/1000|0); const set=(i,v)=>{const el=$('#'+i); if(el) el.textContent=v;};
     set('cdD',s/86400|0); set('cdH',s%86400/3600|0); set('cdM',s%3600/60|0); set('cdS',s%60); };
@@ -300,9 +300,9 @@ $$('[data-ev]').forEach(b=>b.addEventListener('click',()=>{ $$('[data-ev]').forE
 
 /* ---------- Photos ---------- */
 const COLORS=['#0028f8','#0a1fc0','#2f4bff','#000e94','#1a35e0','#0020c8'];
-const RATIOS=['4/3','3/4','1/1','4/5','16/10'];
+const RATIOS=['169/170','169/220','169/190'];
 let cur=0, shown=[], PHOTOS=SITE.photos;
-function fake(p,i){ return `<div class="fake" style="background:linear-gradient(135deg,${COLORS[i%6]},#000e94);--ar:${RATIOS[i%5]}"><div>📷<small>${esc(p.titre)}</small></div></div>`; }
+function fake(p,i){ return `<div class="fake" style="background:${COLORS[i%6]};--ar:${RATIOS[i%3]}"><div>📷<small>${esc(p.titre)}</small></div></div>`; }
 function imgHtml(p,i){ return `<img src="${esc(p.src)}" alt="${esc(p.titre)}" loading="lazy" onerror="this.outerHTML=window.__fake(${i})">`; }
 window.__fake=i=>fake(PHOTOS[i],i);
 function renderPhotos(filter='tout'){
@@ -339,22 +339,21 @@ async function loadInstagram(){
 }
 
 /* ---------- Vidéos (chargées au clic = RGPD + rapide) ---------- */
+const PLAY='<svg class="play" viewBox="0 0 70 70" aria-hidden="true"><path d="M26.5 18.5 52.5 35.5 26.5 52.5Z"/></svg>';
 $('#videoGrid').innerHTML=SITE.videos.map(v=>v.id
-  ? `<div class="vid"><div class="frame" data-id="${esc(v.id)}"><div class="thumb" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)"></div><div class="play">▶</div></div><h4>${esc(v.titre)}</h4></div>`
-  : `<div class="vid"><div class="frame nov"><div class="play">🎬</div></div><h4>${esc(v.titre)} <small>(vidéo à ajouter)</small></h4></div>`).join('');
+  ? `<div class="vid"><div class="frame" data-id="${esc(v.id)}"><div class="thumb" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)"></div>${PLAY}</div><h4>${esc(v.titre)}</h4></div>`
+  : `<div class="vid"><div class="frame nov">${PLAY}</div><h4>${esc(v.titre)}</h4></div>`).join('');
 $$('.frame[data-id]').forEach(f=>f.addEventListener('click',()=>{ f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.id}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Vidéo"></iframe>`; f.style.cursor='default'; },{once:true}));
 
-/* ---------- Amis ---------- */
-$('#friends').innerHTML=SITE.amis.map(a=>`<a class="friend reveal" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="e">${esc(a.emoji)}</span><h4>${esc(a.nom)}</h4><p>${esc(a.desc)}</p></a>`).join('');
-
-/* ---------- Pads / clavier ---------- */
-const NOTES=[[196,'Sol','#fff038'],[220,'La','#0028f8'],[262,'Do','#fff038'],[294,'Ré','#0028f8'],[330,'Mi','#fff038'],[392,'Sol','#0028f8'],[440,'La','#fff038'],[523,'Do','#0028f8']];
-const KEYS=['q','s','d','f','g','h','j','k'];
-$('#pads').innerHTML=NOTES.map((n,i)=>`<button class="pad" data-i="${i}" style="--c:${n[2]}">${n[1]}<small>${KEYS[i].toUpperCase()}</small></button>`).join('');
-function play(i){ brass(NOTES[i][0],.5); const el=$(`.pad[data-i="${i}"]`); el.classList.add('hit'); setTimeout(()=>el.classList.remove('hit'),120);
-  const r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top,['🎵'],2); }
-$$('.pad').forEach(p=>p.addEventListener('pointerdown',()=>play(+p.dataset.i)));
-document.addEventListener('keydown',e=>{ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/input|textarea/i.test(e.target.tagName)) return; const i=KEYS.indexOf(e.key.toLowerCase()); if(i>-1) play(i); });
+/* ---------- Décor : deux musiciens entre les événements et les photos (maquette Figma) ---------- */
+(function(){
+  const svg=$('#deco'); if(!svg) return;
+  [['trompette-2',152.6,82.8,110.578,-16.72],['saxhorn',244.8,58.7,90.699,12.07]].forEach(([id,cx,cy,gw,rot])=>{
+    const P=LOGO.persos.find(p=>p.id===id), k=gw/P.w;
+    const g=el('g',{transform:`translate(${cx} ${cy}) rotate(${rot}) translate(${(-P.w*k/2).toFixed(2)} ${(-P.h*k/2).toFixed(2)}) scale(${k.toFixed(4)})`},svg);
+    addShapes(P.shapes,g);
+  });
+})();
 
 /* ---------- Contact ---------- */
 $('#igLink').href=SITE.instagram; $('#lnkFb').href=SITE.facebook; $('#lnkIg').href=SITE.instagram;

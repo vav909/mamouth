@@ -20,17 +20,17 @@ const SITE = {
     // "tuba": "sons/tuba.mp3",
   },
 
+  /* FLUX INSTAGRAM — colle ici l'adresse JSON de ton flux (ex. donnée par Behold).
+     Tant qu'elle est vide, la galerie ci-dessous (dossier /photos) est utilisée.
+     Si le flux répond, il remplace la galerie ; s'il tombe en panne, la galerie locale reprend. */
+  fluxInstagram: "",
+
   /* PHOTOS — mettez vos images dans le dossier /photos puis ajoutez une ligne.
      cat : un mot pour filtrer (concert, défilé, coulisses...) */
   photos: [
-    { src: "photos/01.jpg", titre: "Concert d'été",        cat: "concert" },
-    { src: "photos/02.jpg", titre: "Défilé en ville",      cat: "défilé" },
-    { src: "photos/03.jpg", titre: "Répétition du jeudi",  cat: "coulisses" },
-    { src: "photos/04.jpg", titre: "Les cuivres en feu",   cat: "concert" },
-    { src: "photos/05.jpg", titre: "Apéro d'après-concert",cat: "coulisses" },
-    { src: "photos/06.jpg", titre: "Carnaval",             cat: "défilé" },
-    { src: "photos/07.jpg", titre: "Sous la pluie, quand même", cat: "défilé" },
-    { src: "photos/08.jpg", titre: "Fanfare au complet",   cat: "concert" }
+    { src: "photos/01.jpg", titre: "Octobre rose",   cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/DeWclUniB69/" },
+    { src: "photos/02.jpg", titre: "Melun fête son Brie", cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/Dd6q5JsCPtO/" },
+    { src: "photos/03.jpg", titre: "Août 2026",      cat: "instagram", lien: "https://www.instagram.com/fanfaremamouth/p/Dca8kgdiBR4/" }
   ],
 
   /* VIDÉOS YouTube — id = la partie après v= dans l'adresse (ex: dQw4w9WgXcQ) */

@@ -27,9 +27,7 @@
     <li><a href="#events"><i>03</i>Événements</a></li>
     <li><a href="#photos"><i>04</i>Photos</a></li>
     <li><a href="#videos"><i>05</i>Vidéos</a></li>
-    <li><a href="#amis"><i>06</i>Les amis</a></li>
-    <li><a href="#jouer"><i>07</i>À vous de jouer</a></li>
-    <li><a href="#contact"><i>08</i>Contact</a></li>
+    <li><a href="#contact"><i>06</i>Contact</a></li>
   </ul>
 </nav>
 
@@ -50,65 +48,46 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div><span>🎺 Cuivres 🥁 Percus 🎷 Bonne humeur 🦣 Mammouth 🍻 Apéro 🎶 Bal 🎺 Cuivres 🥁 Percus 🎷 Bonne humeur 🦣 Mammouth 🍻 Apéro 🎶 Bal </span></div></div>
-
-<section id="fanfare" class="sec">
-  <h2 class="reveal">Une fanfare <em>préhistoriquement</em> joyeuse</h2>
-  <div class="about reveal">
-    <p>Mamouth, c'est une bande de musiciens qui jouent fort, juste (ou presque) et surtout ensemble. Née au cœur des bois, la fanfare fait vibrer les places, les fêtes de village, les mariages et les apéros qui s'éternisent.</p>
-    <p class="todo">✏️ À remplacer par votre vraie histoire : année de création, nombre de musiciens, répertoire…</p>
-  </div>
-  <div class="stats reveal">
-    <div><b data-count="15">0</b><span>musiciens</span></div>
-    <div><b data-count="40">0</b><span>concerts par an</span></div>
-    <div><b data-count="2021">0</b><span>année de naissance</span></div>
-    <div><b data-count="999">0</b><span>verres levés</span></div>
-  </div>
+<section id="fanfare" class="sec fanfare">
+  <p class="lead reveal">Mamouth,<br>ça joue fort,<br>juste (ou presque)<br>et surtout ensemble.</p>
 </section>
 
-<section id="events" class="sec alt">
-  <h2 class="reveal">Où nous trouver</h2>
+<section id="events" class="sec">
+  <h2 class="reveal">Venez voir !</h2>
   <div class="next reveal" id="next"></div>
   <div class="tabs reveal"><button class="on" data-ev="future">À venir</button><button data-ev="past">Passés</button></div>
   <ul class="events" id="eventList"></ul>
 </section>
 
+<div class="deco" aria-hidden="true"><svg id="deco" viewBox="0 0 390 139"></svg></div>
+
 <section id="photos" class="sec">
-  <h2 class="reveal">Instants volés</h2>
   <div class="tabs reveal" id="photoFilters"></div>
   <div class="gallery" id="gallery"></div>
+  <p class="center more"><a class="btn" id="igLink" target="_blank" rel="noopener">Voir plus sur Instagram</a></p>
 </section>
 
-<section id="videos" class="sec alt">
-  <h2 class="reveal">En <em>live</em></h2>
+<section id="videos" class="sec">
   <div class="videos" id="videoGrid"></div>
 </section>
 
-<section id="amis" class="sec">
-  <h2 class="reveal">Nos amis</h2>
-  <div class="friends" id="friends"></div>
-</section>
-
-<section id="jouer" class="sec alt play">
-  <h2 class="reveal">À vous de jouer !</h2>
-  <p class="reveal">Cliquez sur les pistons ou utilisez votre clavier : <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd></p>
-  <div class="pads" id="pads"></div>
-  <p class="small">Le son est fabriqué dans votre navigateur. Aucune fausse note possible (gamme pentatonique 😉).</p>
-</section>
-
 <section id="contact" class="sec">
-  <h2 class="reveal">On joue chez vous ?</h2>
-  <p class="reveal center">Mariage, anniversaire, inauguration, fête de quartier… Écrivez-nous !</p>
-  <form class="form reveal" id="form">
-    <input name="nom" placeholder="Votre nom" required>
-    <input name="evt" placeholder="Type d'événement et date">
-    <textarea name="msg" rows="4" placeholder="Votre message" required></textarea>
-    <button class="btn big" type="submit">Envoyer ✉️</button>
-  </form>
-  <div class="social reveal">
-    <a id="lnkFb" target="_blank" rel="noopener">Facebook</a>
-    <a id="lnkIg" target="_blank" rel="noopener">Instagram</a>
-    <a id="lnkMail"></a>
+  <h2 class="reveal">ON JOUE CHEZ VOUS ?</h2>
+  <p class="reveal center intro">Festivals, carnavals, inaugurations, fête de quartier… Écrivez-nous !</p>
+  <div class="contact2">
+    <form class="form reveal" id="form">
+      <input name="nom" placeholder="Votre nom" required>
+      <input name="evt" placeholder="Type d'événement et date">
+      <textarea name="msg" rows="4" placeholder="Votre message" required></textarea>
+      <button class="btn send" type="submit">Envoyer ✉️</button>
+    </form>
+    <div class="social reveal">
+      <div class="row">
+        <a id="lnkFb" target="_blank" rel="noopener">Facebook</a>
+        <a id="lnkIg" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <a id="lnkMail" class="mail"></a>
+    </div>
   </div>
 </section>
 </main>
