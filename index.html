@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamouth — La fanfare des Bois</title>
+<meta name="description" content="Mamouth, la fanfare des Bois : concerts, défilés, photos, vidéos et événements. Fanfare festive à louer pour vos fêtes !">
+<meta name="theme-color" content="#000e94">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23000e94'/><text y='.8em' x='12' font-size='70'>🎺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="#accueil" class="brand" aria-label="Mamouth, accueil"><svg id="navLogo" class="navlogo" aria-hidden="true"></svg><span class="brand-emoji" id="logoEgg">Mamouth</span></a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#accueil"><i>01</i>Accueil</a></li>
+    <li><a href="#fanfare"><i>02</i>La fanfare</a></li>
+    <li><a href="#events"><i>03</i>Événements</a></li>
+    <li><a href="#photos"><i>04</i>Photos</a></li>
+    <li><a href="#videos"><i>05</i>Vidéos</a></li>
+    <li><a href="#amis"><i>06</i>Les amis</a></li>
+    <li><a href="#jouer"><i>07</i>À vous de jouer</a></li>
+    <li><a href="#contact"><i>08</i>Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="accueil" class="hero">
+  <div class="pin">
+    <canvas id="notes" aria-hidden="true"></canvas>
+    <h1 class="sr">Mamouth, la fanfare des Bois</h1>
+    <svg id="stage" viewBox="-70 0 1140 480" role="img" aria-label="La fanfare Mamouth : onze musiciens et le logo"></svg>
+    <div class="hero-in">
+      <div class="cta">
+        <button class="btn big" id="tuba">🎺 Fais du bruit !</button>
+        <a class="btn ghost" href="#events">Voir les dates</a>
+      </div>
+      <p class="hint">Psst… chatouillez le mammouth, il cache des surprises sous ses défenses 🦣</p>
+    </div>
+    <a href="#fanfare" class="scroll" aria-label="Descendre">↓</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>🎺 Cuivres 🥁 Percus 🎷 Bonne humeur 🦣 Mammouth 🍻 Apéro 🎶 Bal 🎺 Cuivres 🥁 Percus 🎷 Bonne humeur 🦣 Mammouth 🍻 Apéro 🎶 Bal </span></div></div>
+
+<section id="fanfare" class="sec">
+  <h2 class="reveal">Une fanfare <em>préhistoriquement</em> joyeuse</h2>
+  <div class="about reveal">
+    <p>Mamouth, c'est une bande de musiciens qui jouent fort, juste (ou presque) et surtout ensemble. Née au cœur des bois, la fanfare fait vibrer les places, les fêtes de village, les mariages et les apéros qui s'éternisent.</p>
+    <p class="todo">✏️ À remplacer par votre vraie histoire : année de création, nombre de musiciens, répertoire…</p>
+  </div>
+  <div class="stats reveal">
+    <div><b data-count="15">0</b><span>musiciens</span></div>
+    <div><b data-count="40">0</b><span>concerts par an</span></div>
+    <div><b data-count="2021">0</b><span>année de naissance</span></div>
+    <div><b data-count="999">0</b><span>verres levés</span></div>
+  </div>
+</section>
+
+<section id="events" class="sec alt">
+  <h2 class="reveal">Où nous trouver</h2>
+  <div class="next reveal" id="next"></div>
+  <div class="tabs reveal"><button class="on" data-ev="future">À venir</button><button data-ev="past">Passés</button></div>
+  <ul class="events" id="eventList"></ul>
+</section>
+
+<section id="photos" class="sec">
+  <h2 class="reveal">Instants volés</h2>
+  <div class="tabs reveal" id="photoFilters"></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="videos" class="sec alt">
+  <h2 class="reveal">En <em>live</em></h2>
+  <div class="videos" id="videoGrid"></div>
+</section>
+
+<section id="amis" class="sec">
+  <h2 class="reveal">Nos amis</h2>
+  <div class="friends" id="friends"></div>
+</section>
+
+<section id="jouer" class="sec alt play">
+  <h2 class="reveal">À vous de jouer !</h2>
+  <p class="reveal">Cliquez sur les pistons ou utilisez votre clavier : <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd></p>
+  <div class="pads" id="pads"></div>
+  <p class="small">Le son est fabriqué dans votre navigateur. Aucune fausse note possible (gamme pentatonique 😉).</p>
+</section>
+
+<section id="contact" class="sec">
+  <h2 class="reveal">On joue chez vous ?</h2>
+  <p class="reveal center">Mariage, anniversaire, inauguration, fête de quartier… Écrivez-nous !</p>
+  <form class="form reveal" id="form">
+    <input name="nom" placeholder="Votre nom" required>
+    <input name="evt" placeholder="Type d'événement et date">
+    <textarea name="msg" rows="4" placeholder="Votre message" required></textarea>
+    <button class="btn big" type="submit">Envoyer ✉️</button>
+  </form>
+  <div class="social reveal">
+    <a id="lnkFb" target="_blank" rel="noopener">Facebook</a>
+    <a id="lnkIg" target="_blank" rel="noopener">Instagram</a>
+    <a id="lnkMail"></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>🦣 Fanfare Mamouth © <span id="year"></span> — Faits avec du cuivre et de l'amour.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-x" aria-label="Fermer">✕</button>
+  <button class="lb-prev" aria-label="Précédente">‹</button>
+  <figure><div id="lbImg"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-next" aria-label="Suivante">›</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="logo.js"></script>
+<script src="events.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
