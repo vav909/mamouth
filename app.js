@@ -141,9 +141,9 @@ const RING={
   'batterie':[196.8,255.7,103.7,9.26],  'trompette-1':[70.4,216.1,105.4,-21.81], 'saxo-bari':[93.8,276,87.9,-18.14],
   'flute-1':[293.5,188.1,81.4,17.63],   'clairon':[266.4,260.2,78.8,27.83]
 };
-/* Écran 1 de la maquette (haut de page) : mêmes musiciens, sans rotation, un peu plus petits.
+/* Écran de fin (après le scroll) : musiciens droits, plus grands et resserrés.
    Centre (x décalé de +3,78 pour le même repère que le cercle), taille du dessin. */
-const START={
+const FINAL={
   'tuba':[190.8,75.1,79.0],        'saxhorn':[93.0,74.7,100.3],      'trompette-3':[271.0,94.8,115.5],
   'saxo-alto':[52.2,119.1,88.3],   'flute-2':[122.0,152.4,99.5],     'trompette-2':[238.9,149.1,175.7],
   'batterie':[202.0,234.3,113.6],  'trompette-1':[61.5,197.4,115.5], 'saxo-bari':[93.8,255.7,96.3],
@@ -155,8 +155,8 @@ const MOBILE=portraitMQ.matches;
 portraitMQ.addEventListener('change',e=>{ if(e.matches!==MOBILE) location.reload(); });
 const R=1;
 const W=LOGO.word, T=LOGO.tag, K=330/W.w;
-const WY=352;                                   // logo au niveau du bas du batteur (fin du mouvement)
-const SIGD=40;                                  // au démarrage la signature est plus basse, elle remonte à WY pendant le scroll
+const WY=330;                                   // logo au niveau du bas du batteur (fin du mouvement)
+const SIGD=91;                                  // au démarrage la signature est plus basse, elle remonte à WY pendant le scroll
 stage.setAttribute('viewBox',`0 0 350 ${WY+65+SIGD}`);
 let sigG;
 (function buildStage(){
@@ -165,7 +165,7 @@ let sigG;
   ids.forEach((id,n)=>{
     const i=LOGO.persos.findIndex(p=>p.id===id); if(i<0) return;
     const P=LOGO.persos[i], z=P.z, r=RHYTHM[i%RHYTHM.length];
-    const [rx,ry,gw,rot]=RING[id], k=gw/P.w;
+    const [sx,sy,sg,srot]=RING[id], [rx,ry,gw]=FINAL[id], rot=0, k=gw/P.w;   // RING = départ (cercle incliné), FINAL = arrivée
     const cx=rx*R, cy=ry*R, sc=k*R;
     const mvo=el('g',{transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`},root);
     const mv=el('g',{},mvo);
@@ -175,8 +175,7 @@ let sigG;
     const inner=el('g',{transform:`scale(${sc.toFixed(4)})`},body);
     addShapes(P.shapes,inner);
     // profondeur : devant = part plus bas et remonte plus vite ; fond = part plus haut, bouge peu
-    const [sx,sy,sg]=START[id];
-    crew.push({i,id:P.id,mv,body,cfg:r,sdx:(sx-rx)*R,sdy:(sy-ry)*R,erot:rot,ds:sg/gw-1,w:P.w*sc,h:P.h*sc});
+    crew.push({i,id:P.id,mv,body,cfg:r,sdx:(sx-rx)*R,sdy:(sy-ry)*R,erot:-srot,ds:sg/gw-1,w:P.w*sc,h:P.h*sc});
   });
   crew.sort((a,b)=>a.i-b.i);
   // MAMOUTH : lettres tracées une à une
