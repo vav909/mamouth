@@ -214,10 +214,10 @@ kbd{font-size:.85rem;display:inline-block;min-width:26px;text-align:center}
 @keyframes tgin{from{opacity:0}to{opacity:.95}}
 .bubble{position:fixed;z-index:520;pointer-events:none;font:800 1.1rem 'Montserrat',sans-serif;color:var(--forest);background:var(--brass);padding:4px 12px;border-radius:50px;box-shadow:0 4px 0 #c9b800;white-space:nowrap}
 @media(max-width:700px) and (orientation:portrait){
-  /* mobile : 100 px d'air sous le header, l'illustration se réduit sur les écrans bas pour que tout tienne */
+  /* mobile : illustration à sa taille d'origine, descendue sous le header ; l'écart avec les boutons se réduit seulement si l'écran est trop bas */
   .pin{justify-content:flex-start}
-  #stage{width:auto;max-width:calc(100vw - 40px);height:min(calc(100svh - 405px),calc((100vw - 40px)*486/350));margin-top:174px}
-  .hero-in{margin-top:100px}
+  #stage{width:calc(100vw - 40px);height:auto;max-width:none;margin-top:100px}
+  .hero-in{margin-top:clamp(16px,calc(100svh - 100px - (100vw - 40px)*486/350 - 112px),100px)}
   .hero-in .cta{margin:0 0 8px}
   .hero-in .hint{margin:0;font-size:.82rem;line-height:1.35}
   .scroll{bottom:4px;font-size:1.5rem}
